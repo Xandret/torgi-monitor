@@ -1,0 +1,40 @@
+{
+  "_comment": "Публичные настройки мониторинга. Секреты (токен бота, ключ GigaChat) — в secrets.json, он в git не попадает.",
+
+  "notify_max_price": 35000,
+  "collect_max_price": 100000,
+  "notify_skip_bad": true,
+
+  "webapp_url": "https://xandret.github.io/torgi-monitor/",
+
+  "home_region": {
+    "name": "Москва и МО",
+    "patterns": "москв|московск\\S* обл|\\bМО\\b|зеленоград|подольск|балаших|химк|мытищ|корол[её]в|люберц|красногорск|одинцов|долгопрудн|реутов|щ[её]лков|серпухов|коломн|электростал|домодедов|раменск|сергиев посад|пушкин[оа]\\b|ногинск|жуковск|видное|дмитров|наро-фоминск|чехов\\b|истр[аы]\\b|солнечногорск|клин\\b|ступин|воскресенск|егорьевск|лобн|ивантеевк|фрязин|дзержинск\\S* \\(?мо|котельник|лыткарин|звенигород|дубн[аы]\\b|орехово-зуев|павловск\\S* посад|электроугл|старая купавна|апрелевк|троицк|щербинк|московск\\S* \\(?г"
+  },
+
+  "search_words": [
+    "ноутбук", "macbook", "thinkpad",
+    "iphone", "айфон", "смартфон", "сотовый телефон", "мобильный телефон",
+    "samsung galaxy", "xiaomi", "redmi", "honor", "huawei", "google pixel",
+    "системный блок", "игровой компьютер", "моноблок", "imac", "mac mini",
+    "rtx", "geforce", "radeon", "ryzen", "core i5", "core i7", "core i9",
+    "ipad", "планшет", "playstation", "xbox", "nintendo"
+  ],
+
+  "must_match": "ноутбук|нетбук|macbook|thinkpad|iphone|айфон|смартфон|сотов\\S* телефон|мобильн\\S* телефон|galaxy [sazfn]|xiaomi|redmi|poco|honor|huawei|pixel|системн\\S* блок|игров\\S* (компьютер|пк|ноутбук)|моноблок|imac|mac mini|rtx|gtx|geforce|radeon|ryzen|core\\s?i[3579]|ipad|планшет|playstation|ps[45]\\b|xbox|nintendo",
+
+  "exclude": "оружие|ружь|пистолет|доля в уставном|земельн|нежил|жилой дом|квартир|автомобиль|прицеп|право требования|товарный знак|ибп|источник бесперебойн|ups\\d|видеонаблюден|видеорегистратор",
+
+  "gigachat": {
+    "enabled": true,
+    "model": "GigaChat-2-Pro",
+    "scope": "GIGACHAT_API_PERS",
+    "ca_file": "russian_trusted_root_ca.cer",
+    "recheck_price_drop": 0.25
+  },
+
+  "images": true,
+  "windows_notification": true,
+  "open_app_when_new": false,
+  "publish_to_github": true
+}

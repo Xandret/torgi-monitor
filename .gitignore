@@ -1,0 +1,13 @@
+# секреты — никогда в git
+secrets.json
+config.json
+.env
+
+# локальное
+monitor.log
+report.html
+seen.json
+__pycache__/
+*.pyc
+.venv/
+.claude/

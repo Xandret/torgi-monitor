@@ -1,0 +1,38 @@
+name: monitor
+
+# Пока только ручной запуск: проверяем, пускают ли облако Федресурс и GigaChat.
+# Если всё работает — раскомментировать schedule, а задачу на ПК отключить.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 7 * * *"   # 10:00 по Москве
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Доступ к Федресурсу и GigaChat
+        run: |
+          curl -s -o /dev/null -w "fedresurs: %{http_code}\n" -H "User-Agent: Mozilla/5.0" -H "Referer: https://fedresurs.ru/biddings" \
+            "https://fedresurs.ru/backend/biddings?limit=1&offset=0&searchString=test" || echo "fedresurs: нет связи"
+          curl -s -o /dev/null -w "gigachat oauth: %{http_code}\n" --cacert russian_trusted_root_ca.cer \
+            "https://ngw.devices.sberbank.ru:9443/api/v2/oauth" || echo "gigachat: нет связи"
+      - name: Проверка лотов
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          TZ: Europe/Moscow
+        run: python fedresurs_monitor.py ${{ github.event_name == 'workflow_dispatch' && '--quiet' || '' }}
